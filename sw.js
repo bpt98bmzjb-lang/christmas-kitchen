@@ -1,5 +1,5 @@
 // Only touches its own caches: other apps can share this github.io origin.
-const P='xmas-kitchen-',V=P+'2',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const P='xmas-kitchen-',V=P+'3',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 const I=[
 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Beef_stew_with_potatoes_and_carrots_-_Massachusetts.jpg/960px-Beef_stew_with_potatoes_and_carrots_-_Massachusetts.jpg',
 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Baked_salmon_with_dill_and_lemon.jpg/960px-Baked_salmon_with_dill_and_lemon.jpg',

@@ -1,45 +1,72 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Christmas kitchen</title><meta name="theme-color" content="#e9f0ee" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0e1f1c" media="(prefers-color-scheme:dark)"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Xmas kitchen">
-<style>:root{color-scheme:light dark;--bg:#e9f0ee;--card:#fff;--ink:#12302b;--soft:#4c655f;--line:#cbd9d5;--pine:#17483f;--on:#fff;--red:#b01f3a;--tip:#fbe3a6;--tipink:#4a3606}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1f1c;--card:#19322d;--ink:#e9f3f0;--soft:#a6beb8;--line:#2f4b45;--pine:#bfe3d6;--on:#0e2a24;--red:#f0899a;--tip:#4a3a12;--tipink:#fbe9bd}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0e1f1c;--card:#19322d;--ink:#e9f3f0;--soft:#a6beb8;--line:#2f4b45;--pine:#bfe3d6;--on:#0e2a24;--red:#f0899a;--tip:#4a3a12;--tipink:#fbe9bd}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Christmas kitchen</title><meta name="theme-color" content="#fcfaf4" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1a1f1c" media="(prefers-color-scheme:dark)"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Xmas kitchen">
+<style>:root{color-scheme:light dark;--paper:#fcfaf4;--ink:#26211d;--soft:#655b52;--line:#d9d0c1;--red:#a3182f;--pine:#1d4f3a;--on:#fff;--note:#e8f0e6;--desk:#4a1220;--serif:"Hoefler Text",Baskerville,"Palatino Linotype",Palatino,"Noto Serif",Georgia,serif;--bar:58px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#1a1f1c;--ink:#f1ece1;--soft:#b7afa1;--line:#3b423d;--red:#f28b9b;--pine:#a9d8bd;--on:#10291d;--note:#25332b;--desk:#0d0f0e}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#1a1f1c;--ink:#f1ece1;--soft:#b7afa1;--line:#3b423d;--red:#f28b9b;--pine:#a9d8bd;--on:#10291d;--note:#25332b;--desk:#0d0f0e}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
-main{max-width:940px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}
-h1,h2,h3,.door b{font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif;line-height:1.15;text-wrap:balance}
-h1{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:0}h2{font-size:22px;margin:28px 0 10px}h3{font-size:20px;margin:2px 0 12px}
-a{color:inherit}button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.top p{margin:6px 0 18px;color:var(--soft);max-width:44ch}
-.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.door{position:relative;display:grid;justify-items:center;padding:10px 2px 9px;border-radius:6px;background:var(--card);border:2px dashed var(--line);text-decoration:none}
-.door small,.door span{font-size:13px;color:var(--soft)}.door b{font-size:32px;font-weight:800}
-.door[aria-current]{background:var(--pine);border:2px solid var(--pine);color:var(--on)}.door[aria-current] :is(small,span){color:inherit}
-.dayhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px}.dayhead h2{margin:0}
-.text{background:none;border:0;padding:10px 4px;min-height:44px;color:var(--red);font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
-.card{background:var(--card);border-radius:18px;overflow:hidden}.pic,.pic svg,.hero svg{display:block;width:100%}.pic svg{height:200px}
-.body{padding:12px 16px 14px}.card h3 a{text-decoration:none}.meta{margin:0;color:var(--soft);font-size:15px}
-.row{display:flex;justify-content:space-between;align-items:center}
-.add{border:2px solid var(--pine);background:var(--pine);color:var(--on);border-radius:12px;padding:8px 16px;min-height:46px;font-weight:650;cursor:pointer}
-.add.on{background:transparent;color:var(--pine)}.add.big{width:100%;margin-top:14px;min-height:52px}.link{display:flex;align-items:center;justify-content:center;text-decoration:none}
-.back{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-weight:650;text-decoration:none}
-.hero{border-radius:20px;overflow:hidden;margin:4px 0 18px}.hero svg{height:clamp(240px,45vw,380px)}.rt{margin-bottom:6px}
-.tip{background:var(--tip);color:var(--tipink);border-radius:12px;padding:12px 14px;margin:16px 0 0}
-.units{display:inline-flex;background:var(--card);border-radius:12px;padding:3px}.units button{border:0;background:none;border-radius:9px;min-height:40px;padding:0 14px;cursor:pointer;font-size:15px}.units [aria-pressed=true]{background:var(--pine);color:var(--on)}
-ul,ol{list-style:none;margin:0;padding:0}.ings,.shop{background:var(--card);border-radius:16px;padding:0 16px}
-.ings li{display:flex;justify-content:space-between;gap:16px;padding:11px 0}li+li{border-top:1px solid var(--line)}li b{white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}
-.steps{counter-reset:s;max-width:65ch}.steps li{counter-increment:s;border:0;position:relative;padding:0 0 18px 44px}.steps li:before{content:counter(s);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;background:var(--pine);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:15px}
-.shop li{display:flex;align-items:center}.shop label{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:11px 0;cursor:pointer;min-height:48px}.shop span{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.3}.shop small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
-.shop input{width:24px;height:24px;accent-color:var(--pine);flex:none;margin:0}.done span,.done b{opacity:.55;text-decoration:line-through}.x{border:0;background:none;width:44px;height:44px;font-size:24px;cursor:pointer}
-form{display:flex;gap:8px;margin-top:10px}form input{flex:1;min-width:0;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px}.clear{margin-top:20px}
-.bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:2}
-.bar a{flex:1;max-width:220px;min-height:58px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--soft);font-weight:650}.bar a[data-on]{color:var(--ink);box-shadow:inset 0 3px var(--red)}
-#badge{background:var(--red);color:var(--card);border-radius:99px;min-width:26px;padding:0 7px;text-align:center;font-size:15px}
-#toast{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;width:max-content;max-width:90vw;z-index:3}#toast.on{opacity:1;transform:translate(-50%,0)}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--desk);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}ul,ol,dl,dd{list-style:none;margin:0;padding:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}.scroll:focus{outline:0}
+h1,h2,p{margin:0}h1,h2{font-family:var(--serif);line-height:1.12;text-wrap:balance}
+#stage{position:fixed;inset:0 0 calc(var(--bar) + env(safe-area-inset-bottom));perspective:1700px;perspective-origin:50% 45%;overflow:hidden;touch-action:pan-y}
+.page{position:absolute;inset:0;background:var(--paper);transform-origin:0 50%;--s:0}
+.scroll{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.scroll>*{min-height:100%}
+.shade{position:absolute;inset:0;pointer-events:none;opacity:var(--s)}
+.page:before{content:"";position:absolute;inset:0 auto 0 0;width:22px;background:linear-gradient(90deg,rgba(0,0,0,.2),transparent);pointer-events:none;z-index:1}
+.leaf{z-index:3;will-change:transform;box-shadow:12px 0 34px rgba(0,0,0,.35)}.leaf .shade{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.08) 45%,rgba(255,255,255,.22) 72%,rgba(0,0,0,.28))}
+.under .shade{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.18))}
+.sheet{padding:calc(26px + env(safe-area-inset-top)) 22px 22px 26px;display:flow-root}
+.title{font-size:36px;font-weight:700;letter-spacing:-.01em}.sprigs{display:block;width:200px;margin:10px auto 14px;color:var(--line)}
+.sheet>.title:first-child{text-align:center}.sheet>.tn{color:var(--soft)}
+.folio{text-align:center;font-family:var(--serif);color:var(--soft);padding:26px 0 4px}
+/* Cover */
+.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;color:#fff6e2;padding:calc(34px + env(safe-area-inset-top)) 30px 34px;position:relative;background:linear-gradient(90deg,rgba(0,0,0,.34) 0 14px,rgba(255,255,255,.12) 16px,transparent 22px),#8a1730}
+.cover:after{content:"";position:absolute;inset:calc(14px + env(safe-area-inset-top)) 14px 14px 34px;border:2px solid #f2c55c;outline:1px solid #f2c55c;outline-offset:-7px;border-radius:4px;pointer-events:none}
+.cover h1{width:min(82%,370px)}.cover h1 svg{display:block;width:100%}.cover p{font:19px/1.45 var(--serif)}
+.open{background:#f2c55c;color:#4b0c19;font-weight:650;text-decoration:none;padding:13px 26px;border-radius:4px;position:relative;z-index:1}
+/* Contents */
+.chap{font-size:23px;margin:24px 0 4px;color:var(--red)}.chap a{display:flex;justify-content:space-between;align-items:baseline;text-decoration:none;padding:6px 0}.chap small{font:15px system-ui,sans-serif;color:var(--soft)}
+.toc li{display:flex;align-items:center;gap:10px}.toc a{flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(12px,1fr) auto;align-items:baseline;column-gap:6px;text-decoration:none;padding:8px 0}
+.nm{font:18px/1.25 var(--serif)}.toc i{border-bottom:2px dotted var(--line)}.toc b{font:18px var(--serif)}.toc small{grid-column:1/-1;color:var(--soft);font-size:14px}.toc.end{margin-top:20px;border-top:1px solid var(--line);padding-top:8px}
+.pick{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:none;font-size:21px;line-height:1;color:var(--pine)}.pick[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:var(--on)}
+/* Chapter openers */
+.chapter{color:#fff;padding:calc(38px + env(safe-area-inset-top)) 26px 20px 30px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.c23{background:#1c4b38}.c24{background:#1d3453}.c25{background:#96182f}.c26{background:#56294c}
+.wd{font-size:18px}.num{font:700 118px/.95 var(--serif);font-variant-numeric:lining-nums;color:#f7d68a}.chapter h1{font-size:36px;margin-top:6px}.chapter .sprigs{color:rgba(255,255,255,.55);margin:14px auto 8px}
+.chapter ul{width:100%;max-width:440px}.chapter li{display:flex;align-items:center;gap:12px;text-align:left;border-bottom:1px solid rgba(255,255,255,.25)}.chapter li a{flex:1;text-decoration:none;font:20px/1.25 var(--serif);padding:11px 0}.chapter li small{display:block;font:14px system-ui,sans-serif;opacity:.85}
+.chapter .pick{color:#fff}.chapter .pick[aria-pressed=true]{background:#f7d68a;border-color:#f7d68a;color:#2b2008}
+.all{margin-top:22px;background:none;border:2px solid #f7d68a;color:#fff;border-radius:4px;min-height:48px;padding:8px 20px;font-weight:650}.chapter .folio{color:inherit;margin-top:auto}
+/* Recipe */
+.photo{position:relative}.photo img,.photo svg{display:block;width:100%;height:clamp(230px,38vh,360px);object-fit:cover;background:var(--line)}
+.recipe .sheet{padding-top:20px}.kind{color:var(--red);font-weight:600;font-size:16px}
+.ribbon{position:absolute;top:0;right:22px;width:30px;height:84px;background:#b81f38;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.times{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-block:2px solid var(--ink);margin:16px 0 10px;padding:10px 0;text-align:center}.times div+div{border-left:1px solid var(--line)}.times dt{color:var(--soft);font-size:14px}.times dd{font:700 18px/1.2 var(--serif);font-variant-numeric:lining-nums;padding:2px 4px 0}
+.tn{font-size:15px;color:var(--soft)}
+.add{display:flex;align-items:center;justify-content:center;width:100%;margin-top:16px;min-height:50px;border:2px solid var(--pine);background:var(--pine);color:var(--on);border-radius:4px;padding:8px 18px;font-weight:650;text-decoration:none}.add.on{background:none;color:var(--pine)}
+.sheet h2{font-size:25px;margin:28px 0 8px}.sheet h2.chap{font-size:23px;margin:24px 0 4px}.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 8px}.hrow h2{margin:0}
+.units{display:inline-flex;border:1px solid var(--line);border-radius:4px}.units button{border:0;background:none;min-height:42px;padding:0 13px;font-size:15px}.units [aria-pressed=true]{background:var(--pine);color:var(--on)}
+.ings li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dotted var(--line)}.ings b,.shop b{white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}
+.steps{counter-reset:s}.steps li{counter-increment:s;position:relative;padding:0 0 18px 42px;font:18.5px/1.5 var(--serif);font-variant-numeric:lining-nums}.steps li:before{content:counter(s);position:absolute;left:0;top:-5px;font-size:32px;font-weight:700;line-height:1.2;color:var(--red)}
+aside{background:var(--note);padding:16px 18px;border-radius:4px;margin-top:8px}aside h2{margin:0 0 4px;font-size:20px}aside p{font:17px/1.5 var(--serif);font-variant-numeric:lining-nums}
+.credit{margin-top:22px;font-size:13px;color:var(--soft)}
+/* Index */
+.az>div:not(.let){display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px dotted var(--line)}.az dt{font:18px/1.25 var(--serif);padding:6px 0}.az dd{display:flex;flex-wrap:wrap;justify-content:flex-end}.az a{min-width:38px;min-height:44px;display:grid;place-items:center;color:var(--red);font-variant-numeric:tabular-nums}.let{font:700 24px var(--serif);color:var(--red);margin-top:16px}
+/* Shopping list */
+.shop li{display:flex;align-items:center;border-bottom:1px solid var(--line)}.shop label{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 0;min-height:48px;cursor:pointer}.shop span{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.3}.shop small{display:block;color:var(--soft);font-size:14px;margin-top:2px}.shop input{width:24px;height:24px;accent-color:var(--pine);flex:none;margin:0}.done span,.done b{opacity:.55;text-decoration:line-through}.x{border:0;background:none;width:44px;height:44px;font-size:24px}
+.list section h2{font-size:22px;color:var(--red)}.text{background:none;border:0;padding:10px 4px;min-height:44px;color:var(--red);font-weight:650}.clear{margin-top:16px}
+form{display:flex;gap:8px;margin-top:10px}form input{flex:1;min-width:0;border:2px solid var(--line);background:none;border-radius:4px;padding:8px 14px}form .add{width:auto;margin:0}
+/* Bar */
+.bar{position:fixed;inset:auto 0 0;height:calc(var(--bar) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--paper);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+.bar>*{display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;text-decoration:none;font-weight:650;font-size:16px;color:var(--soft);white-space:nowrap}.bar a{flex:1;max-width:190px}.bar button{width:56px;font-size:32px;color:var(--red);padding-bottom:4px}.bar button:disabled{opacity:.25}.bar a[data-on]{color:var(--ink);box-shadow:inset 0 3px var(--red)}
+#badge{background:var(--red);color:var(--paper);border-radius:99px;min-width:24px;padding:0 6px;text-align:center;font-size:14px}
+#toast{position:fixed;left:50%;bottom:calc(var(--bar) + 14px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:4px;opacity:0;pointer-events:none;transition:.2s;width:max-content;max-width:90vw;z-index:6}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:900px){#stage{inset:26px 0 calc(var(--bar) + 26px);width:640px;margin:auto;left:max(0px,calc(50vw - 320px));right:auto;overflow:visible}.page{border-radius:2px 8px 8px 2px;box-shadow:0 14px 44px rgba(0,0,0,.4)}.scroll{border-radius:inherit}.sheet{padding-inline:52px 44px}}
+@media(max-width:350px){.bar button{width:44px}.bar>*{font-size:15px}.title{font-size:31px}.times dd{font-size:16px}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
-.pic img,.hero img{display:block;width:100%;object-fit:cover;background:var(--line)}.pic img{height:200px}.hero img{height:clamp(240px,45vw,380px)}.hero{margin-bottom:6px}.credit{margin:0 0 18px;font-size:13px;color:var(--soft)}
-</style></head><body><main></main><nav class="bar" aria-label="Main"><a id="n-menu" href="#day">Menu</a><a id="n-list" href="#list">Shopping list <span id="badge" hidden></span></a></nav><div id="toast" role="status"></div>
+</style></head><body><main id="stage"></main><nav class="bar" aria-label="Book"><button id="prev" aria-label="Previous page">‹</button><a id="n-contents" href="#contents">Contents</a><a id="n-list" href="#list">Shopping list <span id="badge" hidden></span></a><button id="next" aria-label="Next page">›</button></nav><div id="toast" role="status"></div>
 <script>// Quantities are for 4 people. g / ml / tsp / n (count); 0 = to taste.
 const AISLES=['Meat & fish','Fruit & veg','Dairy & eggs','Bakery & chilled','Baking','Cupboard & drinks','Frozen','Check you have'];
 // id:[name, aisle, unit, {cup:grams per US cup, one/many:count noun, buy:shopping-list wording}]
@@ -63,37 +90,37 @@ berries:['Frozen mixed berries',6,'g'],
 oil:['Olive oil',7,'tsp'],ginger:['Ground ginger',7,'tsp'],cinnamon:['Ground cinnamon',7,'tsp'],cloves:['Ground cloves',7,'tsp'],nutmeg:['Ground nutmeg',7,'tsp'],bay:['Bay leaves',7,'n'],salt:['Salt and black pepper',7,'n']};
 const DAYS=[{d:23,w:'Wed',t:'Easy night'},{d:24,w:'Thu',t:'Christmas Eve'},{d:25,w:'Fri',t:'Christmas Day'},{d:26,w:'Sat',t:'Leftovers day'}];
 const R=[
-{id:'stew',day:23,c:'Main',n:'Beef and red wine stew',time:'3 hr',active:'30 min',i:{beef:800,onion:1,carrot:300,parsnip:2,potato:400,garlic:3,flour:24,paste:6,wine:250,bstock:500,thyme:4,bay:2,oil:6,salt:0},
+{id:'stew',day:23,c:'Main',n:'Beef and red wine stew',prep:20,cook:160,wait:0,wl:'',tn:'',i:{beef:800,onion:1,carrot:300,parsnip:2,potato:400,garlic:3,flour:24,paste:6,wine:250,bstock:500,thyme:4,bay:2,oil:6,salt:0},
 s:['Heat the oven to 325°F (160°C). Pat the beef dry, season it and toss with the flour.','Heat the oil in an ovenproof pot. Brown the beef in two or three batches, then set it aside.','Soften the chopped onion for 5 minutes. Stir in the garlic and tomato paste for 1 minute.','Pour in the wine and scrape up the browned bits. Let it bubble for 3 minutes.','Return the beef with the stock, thyme and bay. Cover and cook in the oven for 1 hour 15 minutes.','Add the carrots, parsnips and potatoes in big chunks. Cover and cook 1 hour more, until the beef pulls apart easily.'],a:'Tastes even better made a day early. Cool, refrigerate within 2 hours, then reheat until bubbling.'},
-{id:'salmon',day:23,c:'Main',n:'Baked salmon with lemon and dill',time:'25 min',active:'10 min',i:{salmon:4,butter:56,garlic:3,lemon:1,dill:6,salt:0},
+{id:'salmon',day:23,c:'Main',n:'Baked salmon with lemon and dill',prep:10,cook:15,wait:0,wl:'',tn:'',i:{salmon:4,butter:56,garlic:3,lemon:1,dill:6,salt:0},
 s:['Heat the oven to 400°F (200°C). Line a tray with parchment.','Melt the butter and stir in the crushed garlic, dill and the juice of half the lemon.','Lay the salmon skin side down, season, and spoon the butter over. Top with slices from the other lemon half.','Bake for 12–15 minutes, until it flakes easily and reaches 145°F (63°C) in the thickest part.'],a:'A lighter choice than the stew. Pick one or the other, or both.'},
-{id:'noodles',day:23,c:'Side',n:'Buttered parsley noodles',time:'15 min',active:'5 min',i:{noodles:340,butter:42,parsley:9,salt:0},
+{id:'noodles',day:23,c:'Side',n:'Buttered parsley noodles',prep:5,cook:10,wait:0,wl:'',tn:'',i:{noodles:340,butter:42,parsley:9,salt:0},
 s:['Boil the noodles in well-salted water following the packet time.','Save a small cup of the cooking water, then drain.','Toss with the butter, parsley, plenty of pepper and a splash of the water until glossy.']},
-{id:'ginger',day:23,c:'Dessert',n:'Gingerbread cookies',time:'1 hr 45 min',active:'35 min',i:{flour:375,brown:150,butter:170,molasses:120,egg:1,ginger:3,cinnamon:3,cloves:.5,soda:1,salt:0},
+{id:'ginger',day:23,c:'Dessert',n:'Gingerbread cookies',prep:35,cook:10,wait:60,wl:'Chill',tn:'Cook time is for one tray.',i:{flour:375,brown:150,butter:170,molasses:120,egg:1,ginger:3,cinnamon:3,cloves:.5,soda:1,salt:0},
 s:['Beat the soft butter and sugar until fluffy, then beat in the molasses and egg.','Mix the flour, spices, baking soda and a good pinch of salt (no pepper). Stir into the butter mix.','Flatten into two discs, wrap, and chill for 1 hour.','Heat the oven to 350°F (180°C). Roll out to ¼ inch (6 mm) and cut shapes.','Bake for 8–10 minutes, until the edges are firm. Cool on the tray for 5 minutes, then on a rack.'],a:'Makes about 24. Keep some to crumble over the mousse on the 24th.'},
-{id:'lamb',day:24,c:'Main',n:'Roast leg of lamb',time:'1 hr 45 min',active:'25 min',i:{lamb:1400,garlic:4,rosemary:3,oil:6,flour:8,bstock:250,salt:0},
+{id:'lamb',day:24,c:'Main',n:'Roast leg of lamb',prep:25,cook:60,wait:65,wl:'Rest',tn:'Rest is 45 minutes out of the fridge before roasting and 20 minutes after.',i:{lamb:1400,garlic:4,rosemary:3,oil:6,flour:8,bstock:250,salt:0},
 s:['Cut small slits all over the lamb. Push in slivers of garlic and tufts of rosemary. Rub with the oil, salt and pepper.','Take it out of the fridge 45 minutes before roasting. Heat the oven to 350°F (180°C).','Roast for about 20 minutes per lb, around 1 hour for this size. Start checking after 45 minutes.','It is medium at 145°F (63°C) in the thickest part, away from the bone.','Rest it under foil for 15–20 minutes.','For gravy, stir the flour into the pan juices over medium heat, whisk in the stock and simmer until thick.'],a:'Stud and rub the lamb on the 23rd and refrigerate overnight. If it is frozen, start thawing it in the fridge on the 22nd.'},
-{id:'gratin',day:24,c:'Side',n:'Creamy potato gratin',time:'1 hr 35 min',active:'20 min',i:{potato:900,cream:360,milk:120,garlic:2,gruyere:100,butter:14,nutmeg:.25,salt:0},
+{id:'gratin',day:24,c:'Side',n:'Creamy potato gratin',prep:20,cook:75,wait:10,wl:'Rest',tn:'',i:{potato:900,cream:360,milk:120,garlic:2,gruyere:100,butter:14,nutmeg:.25,salt:0},
 s:['Heat the oven to 350°F (180°C). Butter a baking dish.','Warm the cream, milk, crushed garlic and nutmeg with 1 tsp salt until steaming.','Slice the peeled potatoes thinly, layer them in the dish, and pour the cream over.','Cover with foil and bake for 45 minutes.','Uncover, add the cheese and bake for 30 minutes, until golden and tender to a knife.','Stand for 10 minutes before serving.'],a:'Bakes at the same temperature as the lamb. Put it in about 15 minutes before the meat.'},
-{id:'beans',day:24,c:'Side',n:'Green beans with mint',time:'10 min',active:'10 min',i:{beans:400,butter:21,mint:6,lemon:.5,salt:0},
+{id:'beans',day:24,c:'Side',n:'Green beans with mint',prep:5,cook:5,wait:0,wl:'',tn:'',i:{beans:400,butter:21,mint:6,lemon:.5,salt:0},
 s:['Boil the trimmed beans in salted water for 4–5 minutes, until just tender. Drain well.','Toss in the hot pan with the butter, mint and a squeeze of lemon. Season and serve.']},
-{id:'mousse',day:24,c:'Dessert',n:'Chocolate mousse',time:'20 min + chilling',active:'20 min',i:{choc:150,cream:320,icing:4,vanilla:1,raspberry:125,salt:0},
+{id:'mousse',day:24,c:'Dessert',n:'Chocolate mousse',prep:20,cook:0,wait:255,wl:'Chill',tn:'Chill includes 15 minutes for the chocolate to cool.',i:{choc:150,cream:320,icing:4,vanilla:1,raspberry:125,salt:0},
 s:['Finely chop the chocolate into a large bowl with a small pinch of salt (no pepper).','Heat ½ cup (120 ml) of the cream until steaming. Pour it over, wait 2 minutes, and stir until smooth.','Leave for about 15 minutes, until barely warm but still pourable.','Whip the remaining cream with the sugar and vanilla to soft peaks.','Stir a third of the whipped cream into the chocolate, then gently fold in the rest.','Spoon into 4 glasses, cover, and chill for at least 4 hours. Top with raspberries.'],a:'Make it on the evening of the 23rd. There is no raw egg in this version.'},
-{id:'turkey',day:25,c:'Main',n:'Roast turkey breast and gravy',time:'2 hr 45 min',active:'30 min',i:{turkey:2300,butter:56,garlic:3,lemon:1,thyme:4,onion:1,flour:24,cstock:500,salt:0},
+{id:'turkey',day:25,c:'Main',n:'Roast turkey breast and gravy',prep:20,cook:135,wait:45,wl:'Rest',tn:'Cook time is the longest it should need. It may be done in 1½ hours.',i:{turkey:2300,butter:56,garlic:3,lemon:1,thyme:4,onion:1,flour:24,cstock:500,salt:0},
 s:['Heat the oven to 325°F (160°C). Mix the soft butter with the garlic, thyme leaves, lemon zest, salt and pepper.','Loosen the skin, spread half the butter underneath and the rest on top.','Sit the turkey on the thickly sliced onion in a roasting pan. Roast for 1½–2¼ hours, checking from 1 hour 20 minutes.','It is done at 165°F (74°C) in the thickest part, away from the bone.','Rest it under foil while the potatoes roast.','For gravy, stir the flour into the pan juices for 1 minute, whisk in the stock and simmer until thick.'],a:'Serves 4 with enough left for the pie. If it is frozen, move it to the fridge by the 23rd. Refrigerate leftovers within 2 hours.'},
-{id:'roasties',day:25,c:'Side',n:'Crisp roast potatoes',time:'1 hr 10 min',active:'15 min',i:{potato:1000,oil:12,rosemary:2,salt:0},
+{id:'roasties',day:25,c:'Side',n:'Crisp roast potatoes',prep:15,cook:65,wait:0,wl:'',tn:'',i:{potato:1000,oil:12,rosemary:2,salt:0},
 s:['Peel and cut the potatoes into large chunks. Boil in salted water for 8–10 minutes, until the edges soften.','Drain, steam dry for 2 minutes, then shake the pan to rough up the edges.','When the turkey comes out, turn the oven up to 425°F (220°C) and heat the oil in a tray for 5 minutes.','Carefully add the potatoes to the hot oil and turn to coat. Roast for 45–50 minutes, turning once. Add the rosemary for the last 10.'],a:'Peel on the 24th and keep covered in cold water in the fridge.'},
-{id:'carrots',day:25,c:'Side',n:'Honey-glazed carrots',time:'20 min',active:'10 min',i:{carrot:500,butter:28,honey:6,thyme:2,salt:0},
+{id:'carrots',day:25,c:'Side',n:'Honey-glazed carrots',prep:5,cook:15,wait:0,wl:'',tn:'',i:{carrot:500,butter:28,honey:6,thyme:2,salt:0},
 s:['Put the carrots in a wide pan with the butter, honey, thyme, a pinch of salt and enough water to come halfway up.','Simmer uncovered for 12–15 minutes, until tender and the water has nearly gone.','Turn up the heat and toss for 1–2 minutes, until sticky and shiny.']},
-{id:'sprouts',day:25,c:'Side',n:'Brussels sprouts with bacon',time:'20 min',active:'15 min',i:{sprouts:450,bacon:4,oil:3,salt:0},
+{id:'sprouts',day:25,c:'Side',n:'Brussels sprouts with bacon',prep:10,cook:15,wait:0,wl:'',tn:'',i:{sprouts:450,bacon:4,oil:3,salt:0},
 s:['Fry the chopped bacon in a wide pan until crisp. Lift it out and leave the fat.','Add the oil and the halved sprouts, cut side down. Leave for 5 minutes to brown.','Add a splash of water, cover, and steam for 3–4 minutes, until just tender.','Stir the bacon back in and season with pepper.']},
-{id:'toffee',day:25,c:'Dessert',n:'Sticky toffee pudding',time:'1 hr',active:'25 min',i:{dates:175,soda:1,butter:120,brown:250,egg:2,flour:175,bp:1,vanilla:1,cream:240,salt:0},
+{id:'toffee',day:25,c:'Dessert',n:'Sticky toffee pudding',prep:25,cook:35,wait:0,wl:'',tn:'',i:{dates:175,soda:1,butter:120,brown:250,egg:2,flour:175,bp:1,vanilla:1,cream:240,salt:0},
 s:['Heat the oven to 350°F (180°C). Butter an 8 inch (20 cm) square dish.','Chop the dates, cover with ¾ cup (180 ml) boiling water, stir in the baking soda and leave for 10 minutes.','Beat half the butter with half the sugar, then beat in the eggs and vanilla.','Fold in the flour, baking powder and a pinch of salt (no pepper), then the dates and their liquid.','Bake for 30–35 minutes, until a skewer comes out clean.','Simmer the remaining butter and sugar with the cream for 3–4 minutes. Pour some over the warm pudding and serve the rest.'],a:'Make the pudding and sauce on the 24th, refrigerate, and warm both through to serve.'},
-{id:'pie',day:26,c:'Main',n:'Turkey and leek pie',time:'1 hr',active:'25 min',i:{cooked:400,leek:2,butter:28,flour:24,cstock:240,cream:120,mustard:6,thyme:3,pastry:1,egg:1,salt:0},
+{id:'pie',day:26,c:'Main',n:'Turkey and leek pie',prep:15,cook:50,wait:10,wl:'Cool',tn:'',i:{cooked:400,leek:2,butter:28,flour:24,cstock:240,cream:120,mustard:6,thyme:3,pastry:1,egg:1,salt:0},
 s:['Heat the oven to 400°F (200°C). Soften the sliced leeks in the butter for 8 minutes.','Stir in the flour for 1 minute, then gradually add the stock and cream. Simmer until thick.','Take off the heat. Stir in the mustard, thyme and shredded turkey, season, and tip into a pie dish. Cool for 10 minutes.','Lay the pastry on top, trim, press the edges and cut two slits. Brush with beaten egg.','Bake for 30–35 minutes, until deep golden and at least 165°F (74°C) in the middle.'],a:'Uses the leftover turkey from Christmas Day. If you pick both, the cooked turkey stays off your list. Leftover lamb works too.'},
-{id:'slaw',day:26,c:'Side',n:'Apple and cranberry slaw',time:'15 min',active:'15 min',i:{cabbage:.5,apple:2,carrot:100,cranb:60,yogurt:120,vinegar:3,mustard:3,honey:3,salt:0},
+{id:'slaw',day:26,c:'Side',n:'Apple and cranberry slaw',prep:15,cook:0,wait:10,wl:'Rest',tn:'',i:{cabbage:.5,apple:2,carrot:100,cranb:60,yogurt:120,vinegar:3,mustard:3,honey:3,salt:0},
 s:['Whisk the yogurt, vinegar, mustard and honey in a large bowl. Season.','Finely shred the cabbage, grate the carrot and cut the apples into matchsticks.','Toss everything with the dressing and cranberries. Leave for 10 minutes before serving.']},
-{id:'trifle',day:26,c:'Dessert',n:'Berry trifle',time:'30 min + chilling',active:'30 min',i:{berries:400,sugar:6,fingers:120,custard:500,cream:240,icing:3,almond:25},
+{id:'trifle',day:26,c:'Dessert',n:'Berry trifle',prep:25,cook:5,wait:150,wl:'Chill',tn:'Chill includes 30 minutes for the berries to cool.',i:{berries:400,sugar:6,fingers:120,custard:500,cream:240,icing:3,almond:25},
 s:['Simmer the berries and granulated sugar for 5 minutes, until bubbling and juicy. Cool.','Line a glass bowl with the ladyfingers and spoon the berries and juice over.','Spread the custard on top. Cover and chill for at least 2 hours.','Whip the cream with the powdered sugar to soft peaks and spoon it over.','Finish with the almonds, toasted in a dry pan if you like.'],a:'Make it up to the custard layer on the 25th. Add the cream just before serving.'}];
 // Hand-drawn dish illustrations, viewBox 400x300
 const ART=(()=>{
@@ -175,36 +202,86 @@ function list(){const m={};for(const r of R)if(st.sel.includes(r.id))for(const[k
  if(k==='cooked'&&st.sel.includes('turkey'))continue;(m[k]??={q:0,from:[]}).q+=q;m[k].from.push(r.n)}return m}
 const isDone=(k,q)=>st.done[k]!==undefined&&st.done[k]>=q-.001; // unticks if you later need more
 const left=()=>{const m=list();return Object.keys(m).filter(k=>!isDone(k,m[k].q)).length+st.extra.filter(e=>!e.done).length};
+
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
-const addBtn=(r,big)=>{const on=st.sel.includes(r.id);return`<button class="add ${on?'on':''} ${big?'big':''}" data-add="${r.id}" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${r.n}">${on?'✓ On your list':'Add to list'}</button>`};
-function menu(day){const D=DAYS.find(x=>x.d===day),rs=R.filter(r=>r.day===day),all=rs.every(r=>st.sel.includes(r.id));
- return`<header class="top"><h1>Christmas kitchen</h1><p>Pick your dishes. The shopping list fills itself, for 4 people.</p></header>
- <nav class="doors" aria-label="Days">${DAYS.map(x=>{const n=R.filter(r=>r.day===x.d&&st.sel.includes(r.id)).length;return`<a href="#day-${x.d}" class="door" ${x.d===day?'aria-current="page"':''}><small>${x.w}</small><b>${x.d}</b><span>${n?n+' picked':'None yet'}</span></a>`}).join('')}</nav>
- <div class="dayhead"><h2>${D.t}</h2><button class="text" data-all="${day}">${all?'Remove all':'Add all '+rs.length}</button></div>
- <div class="cards">${rs.map(r=>`<article class="card"><a href="#recipe-${r.id}" class="pic">${PHOTO(r.id,r.n.toLowerCase())}</a><div class="body"><p class="meta">${r.c}, ${r.time}</p><h3><a href="#recipe-${r.id}">${r.n}</a></h3><div class="row">${addBtn(r)}<a class="text" href="#recipe-${r.id}" aria-label="Recipe for ${r.n}">Recipe</a></div></div></article>`).join('')}</div>`}
+const mins=m=>!m?'None':[m>59&&Math.floor(m/60)+' hr',m%60&&m%60+' min'].filter(Boolean).join(' ');
+const on=id=>st.sel.includes(id),day=d=>DAYS.find(x=>x.d===d),dishes=d=>R.filter(r=>r.day===d);
+
+// ---- The book: every page in reading order; its position is its page number ----
+const PAGES=['cover','contents',...DAYS.flatMap(x=>['day-'+x.d,...dishes(x.d).map(r=>'recipe-'+r.id)]),'index'];
+const no=h=>PAGES.indexOf(h);
+const foot=h=>`<footer class="folio">${no(h)}</footer>`;
+const pick=(r,cls='')=>`<button class="pick ${cls}" data-add="${r.id}" aria-pressed="${on(r.id)}" aria-label="${on(r.id)?'Remove':'Add'} ${r.n} ${on(r.id)?'from':'to'} shopping list">${on(r.id)?'✓':'+'}</button>`;
+const holly=(x,y,s=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0C-8-9-16-4-20-13C-27-8-33-15-39-9C-36-2-39 5-32 9C-25 5-19 14-13 7C-8 9-3 5 0 0Z" fill="#2f7d50"/><path d="M0 0C8-9 16-4 20-13C27-8 33-15 39-9C36-2 39 5 32 9C25 5 19 14 13 7C8 9 3 5 0 0Z" fill="#3f9562"/><circle cx="-5" cy="-3" r="5.5" fill="#e2354f"/><circle cx="6" cy="-3" r="5.5" fill="#e2354f"/><circle cx="0" cy="6" r="5.5" fill="#f0566c"/></g>`;
+const sprigs=`<svg class="sprigs" viewBox="0 0 240 40" aria-hidden="true"><path d="M10 20H88M152 20H230" stroke="currentColor" stroke-width="1.5"/>${holly(120,20,.85)}</svg>`;
+function wreath(){let o='';const G=['#1f5c3c','#2f7d50','#46986a','#27694a'];for(let i=0;i<66;i++){const a=i*Math.PI*2/66,R1=139+(i%3-1)*11,x=180+Math.cos(a)*R1,y=180+Math.sin(a)*R1;o+=`<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a*57.3+(i%2?22:-28)+180).toFixed(0)}) scale(.95)" d="M0 14C11 0 10-12 0-24C-10-12-11 0 0 14Z" fill="${G[i%4]}"/>`}
+ for(let i=0;i<9;i++){const a=i*Math.PI*2/9+.35,x=180+Math.cos(a)*139,y=180+Math.sin(a)*139;o+=[[-6,2],[6,3],[0,-7]].map(q=>`<circle cx="${(x+q[0]).toFixed(1)}" cy="${(y+q[1]).toFixed(1)}" r="6.5" fill="#f2c55c"/>`).join('')}
+ return`<svg viewBox="0 0 360 360" role="img" aria-label="Christmas Kitchen">${o}<g fill="#fff6e2" text-anchor="middle" font-family="Hoefler Text,Baskerville,Palatino,Georgia,serif" font-weight="700"><text x="180" y="176" font-size="45">Christmas</text><text x="180" y="222" font-size="45">Kitchen</text></g></svg>`}
+const V={
+cover:()=>`<div class="cover"><h1>${wreath()}</h1><p>Four days of recipes for four people<br>23 to 26 December</p><a class="open" href="#contents">Open the book</a></div>`,
+contents:()=>`<div class="sheet"><h1 class="title">Contents</h1>${sprigs}${DAYS.map(x=>`<section><h2 class="chap"><a href="#day-${x.d}"><span>${x.t}</span><small>${x.w} ${x.d}</small></a></h2><ul class="toc">${dishes(x.d).map(r=>`<li><a href="#recipe-${r.id}"><span class="nm">${r.n}</span><i></i><b>${no('recipe-'+r.id)}</b><small>Prep ${mins(r.prep)}${r.cook?', cook '+mins(r.cook):', no cooking'}</small></a>${pick(r)}</li>`).join('')}</ul></section>`).join('')}<ul class="toc end"><li><a href="#index"><span class="nm">Index by ingredient</span><i></i><b>${no('index')}</b></a></li></ul>${foot('contents')}</div>`,
+day:d=>{const x=day(d),rs=dishes(d),all=rs.every(r=>on(r.id));return`<div class="chapter c${d}"><p class="wd">${{Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday'}[x.w]}</p><p class="num" aria-hidden="true">${d}</p><h1>${x.t}</h1>${sprigs}<ul>${rs.map(r=>`<li><a href="#recipe-${r.id}"><small>${r.c}</small>${r.n}</a>${pick(r)}</li>`).join('')}</ul><button class="all" data-all="${d}">${all?'Remove all from list':'Add all '+rs.length+' to shopping list'}</button>${foot('day-'+d)}</div>`},
+recipe:id=>{const r=by(id),f=[['Prep',mins(r.prep)],['Cook',mins(r.cook)],r.wait&&[r.wl,mins(r.wait)],['Total',mins(r.prep+r.cook+r.wait)]].filter(Boolean);
+ return`<article class="recipe"><div class="photo">${PHOTO(id,r.n.toLowerCase())}<span class="ribbon" ${on(id)?'':'hidden'} aria-hidden="true"></span></div><div class="sheet">
+ <p class="kind">${r.c}, ${day(r.day).t}</p><h1 class="title">${r.n}</h1>
+ <dl class="times" style="--n:${f.length}">${f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="tn">${id==='ginger'?'Makes about 24.':'Serves 4.'} ${r.tn}</p>
+ <button class="add ${on(id)?'on':''}" data-add="${id}" aria-pressed="${on(id)}">${on(id)?'✓ On your shopping list':'Add to shopping list'}</button>
+ <div class="hrow"><h2>Ingredients</h2>${units()}</div><ul class="ings">${Object.entries(r.i).map(([k,q])=>`<li><span>${ING[k][0]}</span><b>${amt(k,q)}</b></li>`).join('')}</ul>
+ <h2>Method</h2><ol class="steps">${r.s.map(s=>`<li>${s}</li>`).join('')}</ol>
+ ${r.a?`<aside><h2>Cook's note</h2><p>${r.a}</p></aside>`:''}${CREDIT(id)}${foot('recipe-'+id)}</div></article>`},
+index:()=>{const m={},X={flour:'Flour',beef:'Beef',salmon:'Salmon',lamb:'Lamb',turkey:'Turkey',bacon:'Bacon',apple:'Apples',cabbage:'Cabbage',cream:'Cream',custard:'Custard',pastry:'Puff pastry',choc:'Chocolate',almond:'Almonds',cranb:'Cranberries',dates:'Dates',berries:'Berries, frozen',icing:'Powdered sugar',noodles:'Egg noodles',thyme:'Thyme',rosemary:'Rosemary',parsley:'Parsley',dill:'Dill',mint:'Mint',milk:'Milk',fingers:'Ladyfingers'};for(const k in ING){if(ING[k][1]===7||k==='cooked')continue;const n=X[k]||(ING[k][3]?.list||ING[k][0]).split(/[,(]/)[0].trim();m[n]=R.filter(r=>r.i[k]!==undefined)}
+ let L='';return`<div class="sheet"><h1 class="title">Index</h1>${sprigs}<p class="tn">Find a recipe by ingredient.</p><dl class="az">${Object.keys(m).sort((a,b)=>a.localeCompare(b)).map(n=>{const h=n[0]!==L?`<div class="let" aria-hidden="true">${L=n[0]}</div>`:'';return`${h}<div><dt>${n}</dt><dd>${m[n].map(r=>`<a href="#recipe-${r.id}" aria-label="${r.n}, page ${no('recipe-'+r.id)}">${no('recipe-'+r.id)}</a>`).join('')}</dd></div>`}).join('')}</dl>${foot('index')}</div>`},
+list:()=>shop()};
 const units=()=>`<div class="units" role="group" aria-label="Units"><button data-us="1" aria-pressed="${st.us}">US</button><button data-us="0" aria-pressed="${!st.us}">Metric</button></div>`;
-function recipe(r){return`<a class="back" href="#day-${r.day}">‹ ${DAYS.find(x=>x.d===r.day).t}</a>
- <div class="hero">${PHOTO(r.id,r.n.toLowerCase())}</div>${CREDIT(r.id)}
- <h1 class="rt">${r.n}</h1><p class="meta">${r.c} for 4. ${r.time} in total, ${r.active} hands-on.</p>${addBtn(r,1)}
- ${r.a?`<p class="tip">${r.a}</p>`:''}
- <div class="dayhead"><h2>Ingredients</h2>${units()}</div><ul class="ings">${Object.entries(r.i).map(([k,q])=>`<li><span>${ING[k][0]}</span><b>${amt(k,q)}</b></li>`).join('')}</ul>
- <h2>Method</h2><ol class="steps">${r.s.map(s=>`<li>${s}</li>`).join('')}</ol>`}
 function shop(){const m=list(),ks=Object.keys(m);
  const li=(k,n,q,from,d)=>`<li class="${d?'done':''}"><label><input type="checkbox" data-tick="${k}" ${d?'checked':''}><span>${n}<small>${from}</small></span><b>${q}</b></label>${k[0]==='+'?`<button class="x" data-del="${k.slice(1)}" aria-label="Remove ${n}">×</button>`:''}</li>`;
- return`<header class="top"><h1>Shopping list</h1><p>${ks.length?`${st.sel.length} ${st.sel.length>1?'dishes':'dish'} for 4 people. ${left()} ${left()===1?'item':'items'} left to buy.`:'Nothing here yet. Pick a dish and its ingredients appear here.'}</p></header>
- ${ks.length?`<div class="dayhead tools">${units()}<button class="text" data-share>Share list</button></div>`:`<a class="add big link" href="#day-23">Choose dishes</a>`}
+ return`<div class="sheet list"><h1 class="title">Shopping list</h1>${sprigs}<p class="tn">${ks.length?`${st.sel.length} ${st.sel.length>1?'dishes':'dish'} for 4 people. ${left()} ${left()===1?'item':'items'} left to buy.`:'Nothing here yet. Pick a dish and its ingredients appear here.'}</p>
+ ${ks.length?`<div class="hrow">${units()}<button class="text" data-share>Share list</button></div>`:`<a class="add" href="#contents">Choose dishes</a>`}
  ${AISLES.map((a,i)=>{const g=ks.filter(k=>ING[k][1]===i).sort((x,y)=>ING[x][0].localeCompare(ING[y][0]));return g.length?`<section><h2>${a}</h2><ul class="shop">${g.map(k=>li(k,ING[k][3]?.list||ING[k][0],buy(k,m[k].q),m[k].from.join(', '),isDone(k,m[k].q))).join('')}</ul></section>`:''}).join('')}
  <section><h2>Anything else</h2>${st.extra.length?`<ul class="shop">${st.extra.map(e=>li('+'+e.id,esc(e.t),'','',e.done)).join('')}</ul>`:''}
  <form id="ex"><input id="exi" aria-label="Add your own item" placeholder="Add your own item" maxlength="60" autocomplete="off"><button class="add">Add</button></form></section>
- ${ks.length?`<button class="text clear" data-clear>Clear dishes and ticks</button>`:''}`}
-let last;
-function render(){const[,p='',a]=location.hash.replace('#','-').split('-');const now=new Date(),def=now.getMonth()===11&&now.getDate()>23&&now.getDate()<27?now.getDate():23;
- const r=p==='recipe'&&by(a),day=DAYS.some(x=>x.d===+a)?+a:def,f=document.activeElement,fk=f&&f!==document.body&&[...f.attributes].find(x=>x.name.startsWith('data-'));
- $('main').innerHTML=r?recipe(r):p==='list'?shop():menu(day);
- $('#n-menu').toggleAttribute('data-on',p!=='list');$('#n-list').toggleAttribute('data-on',p==='list');
- const n=left();$('#badge').textContent=n;$('#badge').hidden=!n;
- if(last!==location.hash){scrollTo(0,0);last=location.hash}else if(fk)document.querySelector(`[${fk.name}="${fk.value}"]`)?.focus({preventScroll:true})}
+ ${ks.length?`<button class="text clear" data-clear>Clear dishes and ticks</button>`:''}</div>`}
 function text(){const m=list();return'Christmas shopping list (4 people)\n'+AISLES.map((a,i)=>{const g=Object.keys(m).filter(k=>ING[k][1]===i&&!isDone(k,m[k].q));return g.length?`\n${a}\n`+g.map(k=>`- ${ING[k][3]?.list||ING[k][0]}${m[k].q?': '+buy(k,m[k].q):''}`).join('\n')+'\n':''}).join('')+(st.extra.some(e=>!e.done)?'\nAnything else\n'+st.extra.filter(e=>!e.done).map(e=>'- '+e.t).join('\n'):'')}
+
+const html=h=>{const[a,b]=h.split('-');return V[a](a==='day'?+b:b)};
+const valid=h=>h==='list'||PAGES.includes(h);
+const stage=$('#stage'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+let cur,el,back='contents',busy=null;
+const mk=h=>{const s=document.createElement('section');s.className='page';s.innerHTML=`<div class="scroll" tabindex="-1">${html(h)}</div><div class="shade"></div>`;return s};
+function settle(h){cur=h;if(h!=='list')back=h;st.at={h,t:Date.now()};save();bar();
+ const i=no(h);for(const n of[PAGES[i-1],PAGES[i+1]])if(n?.startsWith('recipe-'))new Image().src=phUrl(n.slice(7)),0;
+ document.title=(h==='list'?'Shopping list':by(h.slice(7))?.n||'Christmas kitchen')}
+function bar(){const n=left(),i=no(cur);$('#badge').textContent=n;$('#badge').hidden=!n;$('#n-contents').toggleAttribute('data-on',cur==='contents');$('#n-list').toggleAttribute('data-on',cur==='list');$('#prev').disabled=i===0;$('#next').disabled=cur==='list'||i===PAGES.length-1}
+// One turn. Forward: the current leaf lifts off the next page. Back: the previous leaf falls over the current one.
+function begin(h,fwd){busy?.finish(true);const page=mk(h),old=el;let leaf,under;
+ if(fwd){stage.prepend(page);leaf=old;under=page}else{stage.append(page);leaf=page;under=old}
+ leaf.classList.add('leaf');under.classList.add('under');let raf,p;const wide=innerWidth>899;
+ const T={fwd,set(x){p=x;leaf.style.transform=`rotateY(${-x*(wide?178:104)}deg) skewY(${-Math.sin(x*Math.PI)*3}deg)`;leaf.style.setProperty('--s',Math.min(1,x*1.4));under.style.setProperty('--s',Math.max(0,1-x*1.15));leaf.style.opacity=wide&&x>.85?(1-x)/.15:1;leaf.firstChild.style.visibility=x>.5&&wide?'hidden':''},
+ finish(ok){cancelAnimationFrame(raf);busy=null;for(const e of[page,old]){e.classList.remove('leaf','under');e.removeAttribute('style');e.firstChild.style.visibility=''}if(ok){old.remove();el=page;settle(h)}else page.remove()},
+ run(ok){const from=p,to=ok===fwd?1:0,ms=Math.max(160,620*Math.abs(to-from)),t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/ms)),e=k<.5?2*k*k:1-2*(1-k)*(1-k);T.set(from+(to-from)*e);if(k<1)raf=requestAnimationFrame(f);else{T.finish(ok);if(ok)el.firstChild.focus({preventScroll:true})}};raf=requestAnimationFrame(f)}};
+ T.set(fwd?0:1);return busy=T}
+function show(h){if(h===cur&&!busy)return;busy?.finish(true);if(h===cur)return;
+ if(!el){el=mk(h);stage.append(el);return settle(h)}
+ const order=x=>x==='list'?99:no(x),fwd=order(h)>order(cur);
+ if(calm.matches){const o=el;el=mk(h);o.replaceWith(el);settle(h);el.firstChild.focus({preventScroll:true})}else begin(h,fwd).run(true)}
+const swap=h=>history.replaceState(null,'','#'+h);
+const beside=d=>cur==='list'?(d<0?back:null):PAGES[no(cur)+d];
+function step(d){busy?.finish(true);const h=beside(d);if(h){swap(h);show(h)}}
+// Redraw in place, keeping scroll, focus and loaded photos
+function redraw(){const s=el.firstChild,y=s.scrollTop,f=document.activeElement,k=f&&[...f.attributes].find(x=>x.name.startsWith('data-')&&x.value),imgs=[...s.querySelectorAll('img')];s.innerHTML=html(cur);for(const i of imgs){const n=[...s.querySelectorAll('img')].find(x=>x.src===i.src);n?.replaceWith(i)}s.scrollTop=y;if(k)s.querySelector(`[${k.name}="${k.value}"]`)?.focus({preventScroll:true});bar()}
+
+// Swipe: the page follows your finger
+let dn=null,drag=null,hush=0;
+stage.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!e.isPrimary||e.target.closest('input'))return;dn={x:e.clientX,y:e.clientY,t:e.timeStamp}});
+stage.addEventListener('pointermove',e=>{if(!dn||!e.isPrimary)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y;
+ if(!drag){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){dn=null;return}if(Math.abs(dx)<12||calm.matches)return;busy?.finish(true);const h=beside(dx<0?1:-1);if(!h){dn=null;return}drag={h,T:begin(h,dx<0)};try{stage.setPointerCapture(e.pointerId)}catch{}}
+ const w=stage.clientWidth*.9,p=Math.min(1,Math.max(0,(drag.T.fwd?-dx:dx)/w));drag.p=p;drag.T.set(drag.T.fwd?p:1-p)});
+const up=e=>{if(drag){const v=Math.abs(e.clientX-dn.x)/Math.max(1,e.timeStamp-dn.t),ok=e.type==='pointerup'&&(drag.p>.3||(v>.45&&drag.p>.06));if(ok)swap(drag.h);drag.T.run(ok);hush=e.timeStamp}
+ else if(dn&&calm.matches&&e.type==='pointerup'){const dx=e.clientX-dn.x;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(e.clientY-dn.y)*1.5)step(dx<0?1:-1)}drag=dn=null};
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+document.addEventListener('click',e=>{if(hush&&e.timeStamp-hush<350){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('keydown',e=>{if(e.target.closest('input')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.add){const r=by(d.add),n=Object.keys(r.i).length;if(st.sel.includes(r.id)){st.sel=st.sel.filter(x=>x!==r.id);toast(r.n+' removed')}else{st.sel.push(r.id);toast(`${n} ingredients added to your list`)}}
  else if(d.all){const ids=R.filter(r=>r.day===+d.all).map(r=>r.id),all=ids.every(i=>st.sel.includes(i));st.sel=st.sel.filter(i=>!ids.includes(i));if(!all)st.sel.push(...ids);toast(all?'Day removed':ids.length+' dishes added to your list')}
@@ -212,9 +289,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.del)st.extra=st.extra.filter(x=>x.id!==+d.del);
  else if('clear'in d){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to clear';return}st.sel=[];st.done={}}
  else if('share'in d){const t=text();try{if(!navigator.share)throw 0;await navigator.share({text:t})}catch(x){if(x.name!=='AbortError')try{await navigator.clipboard.writeText(t);toast('List copied')}catch{toast('Could not share the list')}}return}
- else return;save();render()});
-document.addEventListener('change',e=>{const k=e.target.dataset?.tick;if(!k)return;if(k[0]==='+')st.extra.find(x=>x.id===+k.slice(1)).done=e.target.checked;else if(e.target.checked)st.done[k]=list()[k].q;else delete st.done[k];save();render()});
-document.addEventListener('submit',e=>{e.preventDefault();const t=$('#exi').value.trim();if(!t)return;st.extra.push({id:Date.now(),t,done:false});save();render();$('#exi').focus()});
-addEventListener('hashchange',render);render();
+ else return;save();redraw()});
+document.addEventListener('change',e=>{const k=e.target.dataset?.tick;if(!k)return;if(k[0]==='+')st.extra.find(x=>x.id===+k.slice(1)).done=e.target.checked;else if(e.target.checked)st.done[k]=list()[k].q;else delete st.done[k];save();redraw()});
+document.addEventListener('submit',e=>{e.preventDefault();const t=$('#exi').value.trim();if(!t)return;st.extra.push({id:Date.now(),t,done:false});save();redraw();$('#exi').focus()});
+
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);show(valid(h)?h:'contents')});
+// Reopen where you were if you were reading in the last 6 hours, so a locked phone does not lose your place
+{const h=location.hash.slice(1),a=st.at;const s=valid(h)?h:a&&valid(a.h)&&Date.now()-a.t<216e5?a.h:'cover';swap(s);show(s)}
 if('serviceWorker'in navigator&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage('photos')).catch(()=>{});
 </script></body></html>
