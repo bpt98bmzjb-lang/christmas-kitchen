@@ -38,6 +38,7 @@ form{display:flex;gap:8px;margin-top:10px}form input{flex:1;min-width:0;border:2
 #badge{background:var(--red);color:var(--card);border-radius:99px;min-width:26px;padding:0 7px;text-align:center;font-size:15px}
 #toast{position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;width:max-content;max-width:90vw;z-index:3}#toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
+.pic img,.hero img{display:block;width:100%;object-fit:cover;background:var(--line)}.pic img{height:200px}.hero img{height:clamp(240px,45vw,380px)}.hero{margin-bottom:6px}.credit{margin:0 0 18px;font-size:13px;color:var(--soft)}
 </style></head><body><main></main><nav class="bar" aria-label="Main"><a id="n-menu" href="#day">Menu</a><a id="n-list" href="#list">Shopping list <span id="badge" hidden></span></a></nav><div id="toast" role="status"></div>
 <script>// Quantities are for 4 people. g / ml / tsp / n (count); 0 = to taste.
 const AISLES=['Meat & fish','Fruit & veg','Dairy & eggs','Bakery & chilled','Baking','Cupboard & drinks','Frozen','Check you have'];
@@ -131,6 +132,27 @@ trifle:()=>`<rect width="400" height="300" fill="#bcd3dc"/><rect y="236" width="
 };
 return(id,label)=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of ${label}">${A[id]()}</svg>`;
 })();
+// Photos from Wikimedia Commons: id:[path, size-prefixed file, credit, licence, licence path, alt text]
+const PH={
+stew:['d/de/Beef_stew_with_potatoes_and_carrots_-_Massachusetts.jpg','Daderot','CC0','publicdomain/zero/1.0','Bowl of beef stew with potatoes and carrots'],
+salmon:['4/40/Baked_salmon_with_dill_and_lemon.jpg','MOs810','CC BY-SA 3.0','licenses/by-sa/3.0','Baked salmon with dill and lemon slices'],
+noodles:['7/7d/Pappardelle_raw_%281%29.jpg','Fanny Schertzer','CC BY 3.0','licenses/by/3.0','Wide ribbon noodles on a plate, uncooked'],
+ginger:['6/6c/Gingerbread_Cookies_on_Table.jpg','GutMaze','CC BY-SA 4.0','licenses/by-sa/4.0','Iced gingerbread cookies on a wooden table'],
+lamb:['a/a6/Roast_leg_of_lamb.jpg','CNEcija12345','CC BY-SA 4.0','licenses/by-sa/4.0','Whole roast leg of lamb'],
+gratin:['2/2a/Gratin_dauphinois.jpg','Ludovic Péron','CC BY-SA 3.0','licenses/by-sa/3.0','Potato gratin in a white oval dish'],
+beans:['c/c7/Green_beans_%285442139400%29.jpg','Jeremy Keith','CC BY 2.0','licenses/by/2.0','Green beans in a dark pan'],
+mousse:['b/b9/Chocolate_mousse_%2816013444604%29.jpg','Ruth Hartnup','CC BY 2.0','licenses/by/2.0','Slices of chocolate mousse with cream and raspberries'],
+turkey:['a/a9/Turkey_breast_-_December_2025_-_Sarah_Stierch.jpg','Missvain','CC0','publicdomain/zero/1.0','Sliced roast turkey breast on a platter'],
+roasties:['4/49/Oven_gloves_in_use.jpg','Masterclass','CC BY 2.0','licenses/by/2.0','Tray of roast potatoes and vegetables coming out of the oven'],
+carrots:['6/62/Simply_Roasted_Carrots_-_50383130178.jpg','Alabama Extension','CC0','publicdomain/zero/1.0','Cooked carrots on a yellow plate'],
+sprouts:['5/5b/Roasted_Brussels_Sprouts_with_Kumquats.jpg','Kelly Sue','CC BY-SA 2.0','licenses/by-sa/2.0','Browned roasted Brussels sprouts'],
+toffee:['b/b3/Sticky_toffee_pudding%2C_rum_butterscotch_sauce_and_vanilla_ice_cream_%28v%29_-_Post_House_Cafe%2C_Brighton_2024-01-28.jpg','Andy Li','CC0','publicdomain/zero/1.0','Sticky toffee pudding with ice cream and sauce'],
+pie:['7/7d/Apple_pie_with_Thanksgiving_turkey_crust_motif.jpg','Myotus','CC BY 4.0','licenses/by/4.0','Golden pie with a turkey shape on the crust'],
+slaw:['f/f2/Apples%2C_Cabbage_and_Radish_Salad_%288493359771%29.jpg','Cajsa Lilliehook','CC BY-SA 2.0','licenses/by-sa/2.0','Apple and red cabbage salad'],
+trifle:['5/50/Rupjmaizes_k%C4%81rtojums.jpg','Krists Luhaers','CC BY 2.0','licenses/by/2.0','Layered cream and berry dessert in a glass bowl']};
+const phUrl=id=>{const f=PH[id][0];return`https://thumb.wikimedia.org/wikipedia/commons/thumb/${f}/960px-${f.split('/').pop()}`};
+const PHOTO=(id,name)=>`<img src="${phUrl(id)}" alt="${PH[id][4]}" width="960" height="640" decoding="async" crossorigin="anonymous" onerror="this.outerHTML=ART('${id}','${name}')">`;
+const CREDIT=id=>`<p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:${PH[id][0].split('/').pop()}">${PH[id][1]}</a>, <a href="https://creativecommons.org/${PH[id][3]}/">${PH[id][2]}</a>, via Wikimedia Commons, cropped. Yours may look different.</p>`;
 const KEY='xmas-kitchen-2026',$=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt()+';');
 let st={sel:[],done:{},extra:[],us:true};
@@ -159,10 +181,10 @@ function menu(day){const D=DAYS.find(x=>x.d===day),rs=R.filter(r=>r.day===day),a
  return`<header class="top"><h1>Christmas kitchen</h1><p>Pick your dishes. The shopping list fills itself, for 4 people.</p></header>
  <nav class="doors" aria-label="Days">${DAYS.map(x=>{const n=R.filter(r=>r.day===x.d&&st.sel.includes(r.id)).length;return`<a href="#day-${x.d}" class="door" ${x.d===day?'aria-current="page"':''}><small>${x.w}</small><b>${x.d}</b><span>${n?n+' picked':'None yet'}</span></a>`}).join('')}</nav>
  <div class="dayhead"><h2>${D.t}</h2><button class="text" data-all="${day}">${all?'Remove all':'Add all '+rs.length}</button></div>
- <div class="cards">${rs.map(r=>`<article class="card"><a href="#recipe-${r.id}" class="pic">${ART(r.id,r.n.toLowerCase())}</a><div class="body"><p class="meta">${r.c}, ${r.time}</p><h3><a href="#recipe-${r.id}">${r.n}</a></h3><div class="row">${addBtn(r)}<a class="text" href="#recipe-${r.id}" aria-label="Recipe for ${r.n}">Recipe</a></div></div></article>`).join('')}</div>`}
+ <div class="cards">${rs.map(r=>`<article class="card"><a href="#recipe-${r.id}" class="pic">${PHOTO(r.id,r.n.toLowerCase())}</a><div class="body"><p class="meta">${r.c}, ${r.time}</p><h3><a href="#recipe-${r.id}">${r.n}</a></h3><div class="row">${addBtn(r)}<a class="text" href="#recipe-${r.id}" aria-label="Recipe for ${r.n}">Recipe</a></div></div></article>`).join('')}</div>`}
 const units=()=>`<div class="units" role="group" aria-label="Units"><button data-us="1" aria-pressed="${st.us}">US</button><button data-us="0" aria-pressed="${!st.us}">Metric</button></div>`;
 function recipe(r){return`<a class="back" href="#day-${r.day}">‹ ${DAYS.find(x=>x.d===r.day).t}</a>
- <div class="hero">${ART(r.id,r.n.toLowerCase())}</div>
+ <div class="hero">${PHOTO(r.id,r.n.toLowerCase())}</div>${CREDIT(r.id)}
  <h1 class="rt">${r.n}</h1><p class="meta">${r.c} for 4. ${r.time} in total, ${r.active} hands-on.</p>${addBtn(r,1)}
  ${r.a?`<p class="tip">${r.a}</p>`:''}
  <div class="dayhead"><h2>Ingredients</h2>${units()}</div><ul class="ings">${Object.entries(r.i).map(([k,q])=>`<li><span>${ING[k][0]}</span><b>${amt(k,q)}</b></li>`).join('')}</ul>
@@ -194,5 +216,5 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 document.addEventListener('change',e=>{const k=e.target.dataset?.tick;if(!k)return;if(k[0]==='+')st.extra.find(x=>x.id===+k.slice(1)).done=e.target.checked;else if(e.target.checked)st.done[k]=list()[k].q;else delete st.done[k];save();render()});
 document.addEventListener('submit',e=>{e.preventDefault();const t=$('#exi').value.trim();if(!t)return;st.extra.push({id:Date.now(),t,done:false});save();render();$('#exi').focus()});
 addEventListener('hashchange',render);render();
-if('serviceWorker'in navigator&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage('photos')).catch(()=>{});
 </script></body></html>
