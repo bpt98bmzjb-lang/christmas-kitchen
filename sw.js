@@ -1,12 +1,12 @@
 // Only touches its own caches: other apps can share this github.io origin.
-const P='xmas-kitchen-',V=P+'4',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const P='xmas-kitchen-',V=P+'5',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 const I=[
 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Classic_Italian_Tiramisu-3_%2829989504485%29.jpg/960px-Classic_Italian_Tiramisu-3_%2829989504485%29.jpg',
 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Beef_stew_with_potatoes_and_carrots_-_Massachusetts.jpg/960px-Beef_stew_with_potatoes_and_carrots_-_Massachusetts.jpg',
 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Baked_salmon_with_dill_and_lemon.jpg/960px-Baked_salmon_with_dill_and_lemon.jpg',
 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Pappardelle_raw_%281%29.jpg/960px-Pappardelle_raw_%281%29.jpg',
 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Gingerbread_Cookies_on_Table.jpg/960px-Gingerbread_Cookies_on_Table.jpg',
-'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Roast_leg_of_lamb.jpg/960px-Roast_leg_of_lamb.jpg',
+'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Roast_duck_Entenbraten.JPG/960px-Roast_duck_Entenbraten.JPG',
 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Gratin_dauphinois.jpg/960px-Gratin_dauphinois.jpg',
 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Green_beans_%285442139400%29.jpg/960px-Green_beans_%285442139400%29.jpg',
 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Chocolate_mousse_%2816013444604%29.jpg/960px-Chocolate_mousse_%2816013444604%29.jpg',
